@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Почепские — валенки ручной работы из 100% овечьей шерсти. Натуральное тепло, ТЭП-подошва, размеры 36–46.">
+  <meta name="theme-color" content="#6b1f2b">
+  <title>Почепские — тепло русской сказки</title>
+  <style>
+    :root{
+      --wine:#6b1f2b;--wine-deep:#3e111c;--red:#9d2938;--gold:#bd9655;
+      --gold-light:#e4c98f;--paper:#f8f0df;--paper2:#efe1c5;--ink:#2e211d;
+      --muted:#756257;--line:#d8c49f;--forest:#263a2d;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);background:var(--paper);font-family:Georgia,'Times New Roman',serif}
+    a{color:inherit}
+    .wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+    .top-ornament{height:13px;background:repeating-linear-gradient(45deg,var(--wine) 0 8px,var(--gold-light) 8px 11px,var(--wine-deep) 11px 19px,var(--gold) 19px 22px)}
+    header{background:#f8f0dfed;border-bottom:1px solid var(--line);position:relative;z-index:2}
+    .nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .brand{display:flex;align-items:center;gap:13px;color:var(--wine);text-decoration:none}
+    .brand-mark{width:43px;height:43px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:23px;box-shadow:inset 0 0 0 4px #f8f0df,inset 0 0 0 5px var(--gold)}
+    .brand-name{font-size:23px;letter-spacing:3px;text-transform:uppercase;font-weight:bold}
+    .brand-sub{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+    .nav-links{display:flex;align-items:center;gap:30px}
+    .nav-links a{text-decoration:none;color:#66534a;font-size:14px;transition:color .2s}
+    .nav-links a:hover{color:var(--red)}
+    .nav-cta{padding:12px 18px;border:1px solid var(--wine);color:var(--wine)!important;letter-spacing:.5px}
+    .hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 25%,#8c3440 0,transparent 37%),linear-gradient(115deg,#3e111c,#6b1f2b 62%,#7d2c37);color:#fff5e3;padding:78px 0 82px}
+    .hero:before,.hero:after{content:"❧  ✦  ❧  ✦  ❧";position:absolute;color:#e3c58b;opacity:.18;font-size:38px;letter-spacing:12px;white-space:nowrap;pointer-events:none}
+    .hero:before{top:22px;left:-18px;transform:rotate(-8deg)}.hero:after{right:-22px;bottom:22px;transform:rotate(8deg)}
+    .hero-frame{position:absolute;inset:18px;border:1px solid #d5b67866;pointer-events:none}
+    .hero-frame:before,.hero-frame:after{content:"✥";position:absolute;color:var(--gold-light);font-size:24px;background:var(--wine);padding:0 10px}
+    .hero-frame:before{top:-13px;left:28px}.hero-frame:after{bottom:-13px;right:28px}
+    .hero-grid{position:relative;display:grid;grid-template-columns:1fr .95fr;gap:60px;align-items:center;z-index:1}
+    .kicker{display:flex;align-items:center;gap:12px;color:var(--gold-light);font-size:12px;letter-spacing:3px;text-transform:uppercase}
+    .kicker:before,.kicker:after{content:"";width:36px;height:1px;background:var(--gold)}
+    h1{font-size:clamp(48px,6.6vw,82px);font-weight:normal;line-height:.96;letter-spacing:-2px;margin:23px 0 18px;color:#fff4df}
+    h1 span{display:block;color:var(--gold-light);font-style:italic;font-size:.73em;letter-spacing:0;margin-top:12px}
+    .hero-copy{max-width:530px;font-size:19px;line-height:1.65;color:#f0dfc8}
+    .hero-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--gold-light);color:var(--wine-deep);padding:16px 25px;text-decoration:none;font:700 13px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;border:1px solid #f1dba8;box-shadow:0 5px 0 #8e622d;transition:transform .2s,box-shadow .2s}
+    .btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 #8e622d}
+    .hero-note{font:12px/1.6 Arial,sans-serif;color:#e7cfac}
+    .hero-photo{position:relative;padding:13px;border:1px solid var(--gold);background:#fff5e4;box-shadow:0 25px 55px #16070c66;transform:rotate(1deg)}
+    .hero-photo:before{content:"";position:absolute;inset:5px;border:1px solid #c7a86f;pointer-events:none;z-index:1}
+    .hero-photo img{display:block;width:100%;height:480px;object-fit:contain;background:#f4ead8}
+    .seal{position:absolute;right:-28px;bottom:24px;width:120px;height:120px;border-radius:50%;background:var(--forest);border:4px double var(--gold-light);outline:1px solid var(--forest);display:grid;place-items:center;text-align:center;color:#fff1d5;font-size:14px;line-height:1.35;transform:rotate(8deg);box-shadow:0 8px 20px #0004}
+    .seal strong{display:block;font-size:24px;color:var(--gold-light);font-weight:normal}
+    .section{padding:82px 0;position:relative}
+    .section-head{text-align:center;margin:0 auto 38px;max-width:700px}
+    .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:13px}
+    .section-title{font-size:clamp(34px,4vw,48px);font-weight:normal;color:var(--wine-deep);margin:0 0 14px;line-height:1.1}
+    .section-title em{color:var(--red);font-weight:normal}
+    .section-sub{font:15px/1.8 Arial,sans-serif;color:var(--muted);margin:0 auto;max-width:640px}
+    .divider-orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);font-size:20px;margin:0 auto 20px}
+    .divider-orn:before,.divider-orn:after{content:"";width:70px;height:1px;background:var(--gold)}
+    .gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+    .product{grid-column:span 2;margin:0;background:#fffaf0;border:1px solid var(--line);padding:10px;box-shadow:0 10px 24px #4c2b2010;transition:transform .25s,box-shadow .25s}
+    .product:nth-child(4){grid-column:2/span 2}.product:nth-child(5){grid-column:4/span 2}
+    .product:hover{transform:translateY(-5px);box-shadow:0 16px 32px #4c2b2020}
+    .product-photo{height:300px;background:#f1e7d4;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .product-photo img{width:100%;height:100%;object-fit:contain;display:block}
+    .product figcaption{text-align:center;padding:15px 6px 9px;color:var(--wine);font-size:18px}
+    .product figcaption small{display:block;color:var(--muted);font:11px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;margin-top:6px}
+    .features{background:var(--forest);color:#fff3df;overflow:hidden}
+    .features:before{content:"✥     ❧     ✥     ❧     ✥";display:block;text-align:center;color:#d4b77d;opacity:.35;font-size:22px;letter-spacing:10px;margin:-20px 0 30px}
+    .features .eyebrow{color:var(--gold-light)}.features .section-title{color:#fff2dc}.features .section-sub{color:#d8cbb6}
+    .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+    .feature{border:1px solid #d7bd8566;padding:27px 18px;text-align:center;min-height:178px;background:#ffffff08}
+    .feature-symbol{width:46px;height:46px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold-light);font-size:22px;margin:0 auto 15px}
+    .feature strong{display:block;font-size:19px;font-weight:normal;color:#fff0d4;margin-bottom:9px}
+    .feature span{font:13px/1.6 Arial,sans-serif;color:#d9cbb5}
+    .details{background:linear-gradient(180deg,var(--paper),#f1e4cb)}
+    .details-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+    .details-photo{padding:12px;background:#fffaf0;border:1px solid var(--gold);box-shadow:0 15px 36px #4c2b2015}
+    .details-photo img{width:100%;height:440px;display:block;object-fit:contain;background:#f1e7d4}
+    .details-copy h2{font-size:clamp(34px,4vw,46px);line-height:1.08;font-weight:normal;color:var(--wine-deep);margin:14px 0 20px}
+    .details-copy p{font:15px/1.9 Arial,sans-serif;color:#5d4c40}
+    .specs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:25px}
+    .spec{border-left:2px solid var(--gold);padding:10px 14px;background:#ffffff70}
+    .spec strong{display:block;color:var(--wine);font:700 14px Arial,sans-serif;margin-bottom:5px}
+    .spec span{font:12px Arial,sans-serif;color:var(--muted)}
+    .sizes{display:inline-block;margin-top:22px;padding:13px 19px;border:1px solid var(--gold);color:var(--wine);font-size:17px;background:#fff8e9}
+    .order{background:var(--wine-deep);color:#fff2dc;text-align:center;position:relative;overflow:hidden}
+    .order:before,.order:after{content:"❧";position:absolute;font-size:180px;color:#d8b979;opacity:.09;top:15px}.order:before{left:2%}.order:after{right:2%;transform:scaleX(-1)}
+    .order .wrap{position:relative;z-index:1}.order .eyebrow{color:var(--gold-light)}.order .section-title{color:#fff0d6}.order .section-sub{color:#e1cfb5}
+    .order .btn{margin-top:28px}.phone-note{font:13px/1.8 Arial,sans-serif;color:#e1cfb5;margin-top:18px}
+    footer{background:#210d13;color:#cdbb9e;text-align:center;padding:30px 0;font:12px/1.8 Arial,sans-serif;border-top:1px solid #b18c4f}
+    footer strong{display:block;font:23px Georgia,serif;letter-spacing:4px;color:#f7e8ca;margin-bottom:7px}
+    .footer-orn{color:var(--gold);font-size:19px;margin-bottom:9px}
+    @media(max-width:850px){.hero-grid{gap:34px}.hero-photo img{height:390px}.gallery{grid-template-columns:repeat(2,1fr)}.product,.product:nth-child(4),.product:nth-child(5){grid-column:auto}.product-photo{height:270px}.feature-grid{grid-template-columns:repeat(2,1fr)}.details-grid{gap:34px}}
+    @media(max-width:620px){.wrap{width:min(100% - 28px,560px)}.nav{min-height:70px}.brand-name{font-size:19px}.brand-mark{width:37px;height:37px}.nav-links{gap:0}.nav-links a:not(.nav-cta){display:none}.nav-cta{font-size:12px;padding:10px 12px}.hero{padding:52px 0 58px}.hero-frame{inset:10px}.hero-grid,.details-grid{grid-template-columns:1fr}.hero-grid{gap:34px}.hero-copy{font-size:17px}.hero-photo{max-width:470px;margin:0 auto;width:calc(100% - 12px)}.hero-photo img{height:360px}.seal{width:100px;height:100px;right:-14px;font-size:12px}.seal strong{font-size:21px}.section{padding:62px 0}.section-title{font-size:35px}.gallery{gap:10px}.product{padding:7px}.product-photo{height:205px}.product figcaption{font-size:15px;padding:11px 3px 7px}.product figcaption small{font-size:9px}.feature-grid{gap:10px}.feature{padding:20px 11px;min-height:160px}.feature strong{font-size:17px}.details-photo img{height:350px}.details-copy h2{font-size:36px}.specs{gap:8px}.order:before,.order:after{font-size:100px;top:0}}
+    @media(max-width:370px){.brand-name{font-size:16px;letter-spacing:2px}.product-photo{height:170px}.hero-photo img{height:300px}.feature{padding:17px 8px}}
+  </style>
+</head>
+<body>
+  <div class="top-ornament"></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Почепские — на главную">
+        <span class="brand-mark">✥</span><span><span class="brand-name">Почепские</span><span class="brand-sub">Валенки ручной работы</span></span>
+      </a>
+      <nav class="nav-links"><a href="#models">Наши валенки</a><a href="#story">Традиции и качество</a><a class="nav-cta" href="#order">Заказать пару</a></nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-frame"></div>
+      <div class="wrap hero-grid">
+        <div>
+          <div class="kicker">Тепло русской сказки</div>
+          <h1>Почепские<span>валенки с душой</span></h1>
+          <p class="hero-copy">Есть вещи, в которых живёт тепло родной земли. «Почепские» — мягкие валенки ручной работы из 100% овечьей шерсти. Натуральное тепло, уют и забота в каждой паре.</p>
+          <div class="hero-actions"><a class="btn" href="#order">Выбрать свою пару <span>✦</span></a><span class="hero-note">Размеры 36–46<br>Цена по запросу</span></div>
+        </div>
+        <div class="hero-photo">
+          <img src="valenki-1.jpg" alt="Оригинальная фотография серых и белых валенок Почепские">
+          <div class="seal"><div><strong>100%</strong>овечья<br>шерсть</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="models">
+      <div class="wrap">
+        <div class="section-head"><div class="divider-orn">✥</div><div class="eyebrow">Из мастерской с теплом</div><h2 class="section-title">Наши <em>валенки</em></h2><p class="section-sub">Белые и серые, лаконичные и уютные. Посмотрите фотографии настоящих изделий — каждая пара сохраняет естественную фактуру овечьей шерсти.</p></div>
+        <div class="gallery">
+          <figure class="product"><div class="product-photo"><img src="valenki-1.jpg" alt="Оригинальное фото валенок, серые и белые"></div><figcaption>Серые и белые<small>Натуральные оттенки</small></figcaption></figure>
+          <figure class="product"><div class="product-photo"><img src="valenki-2.jpg" alt="Оригинальное фото валенок разных оттенков"></div><figcaption>На каждый день<small>Мягкость и удобство</small></figcaption></figure>
+          <figure class="product"><div class="product-photo"><img src="valenki-3.jpg" alt="Оригинальное фото валенок ручной работы"></div><figcaption>Ручная работа<small>100% овечья шерсть</small></figcaption></figure>
+          <figure class="product"><div class="product-photo"><img src="valenki-4.jpg" alt="Оригинальное фото белых и серых валенок"></div><figcaption>Светлые и серые<small>Традиционная простота</small></figcaption></figure>
+          <figure class="product"><div class="product-photo"><img src="valenki-5.jpg" alt="Оригинальное фото валенок на подошве"></div><figcaption>На удобной подошве<small>Готовы к прогулкам</small></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features" id="story">
+      <div class="wrap">
+        <div class="section-head"><div class="divider-orn">✥</div><div class="eyebrow">Секрет простого уюта</div><h2 class="section-title">Тепло, которому <em>доверяют</em></h2><p class="section-sub">Натуральный материал и продуманные детали — всё, что нужно для комфорта в холодное время года.</p></div>
+        <div class="feature-grid">
+          <div class="feature"><div class="feature-symbol">❧</div><strong>100% шерсть</strong><span>Валяные из натуральной овечьей шерсти</span></div>
+          <div class="feature"><div class="feature-symbol">✥</div><strong>Ручная работа</strong><span>Мягкие, удобные и тёплые</span></div>
+          <div class="feature"><div class="feature-symbol">❖</div><strong>ТЭП-подошва</strong><span>Эластичная, удобная, нескользящая</span></div>
+          <div class="feature"><div class="feature-symbol">✦</div><strong>Крепкий борт</strong><span>Подошва проклеена и прошита по борту</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section details">
+      <div class="wrap details-grid">
+        <div class="details-photo"><img src="valenki-5.jpg" alt="Оригинальная фотография валенок Почепские на подошве"></div>
+        <div class="details-copy">
+          <div class="eyebrow">Продумано до мелочей</div>
+          <h2>Сказочное тепло — в каждой детали</h2>
+          <p>Валенки сваляны из 100% овечьей шерсти. ТЭП-подошва эластичная, удобная и нескользящая. Для надёжности она проклеена и прошита по борту.</p>
+          <div class="specs"><div class="spec"><strong>35–40 см</strong><span>Высота на подошве</span></div><div class="spec"><strong>36–46</strong><span>Размеры в наличии</span></div></div>
+          <div class="sizes">Белый и серый цвет · Цена по запросу</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section order" id="order">
+      <div class="wrap">
+        <div class="divider-orn">✥</div><div class="eyebrow">Пусть в доме будет тепло</div><h2 class="section-title">Найдите свою <em>пару</em></h2>
+        <p class="section-sub">Позвоните, чтобы узнать цену, уточнить наличие нужного размера и оформить заказ. Также продавца можно найти в MAX по этому номеру.</p>
+        <a class="btn" href="tel:+79605497638">Позвонить: +7 (960) 549-76-38 <span>→</span></a>
+        <div class="phone-note">MAX: +7 (960) 549-76-38<br>Размеры 36–46 · Цена по запросу</div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><div class="footer-orn">✥ ❧ ✥</div><strong>ПОЧЕПСКИЕ</strong>Валенки ручной работы из 100% овечьей шерсти<br>Тепло русской сказки</div></footer>
+</body>
+</html>
